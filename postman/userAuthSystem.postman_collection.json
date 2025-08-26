@@ -1,0 +1,105 @@
+{
+	"info": {
+		"_postman_id": "bc349579-735d-46bf-92f0-033893c36a91",
+		"name": "userAuthSystem",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44557589",
+		"_collection_link": "https://busify-7873103.postman.co/workspace/a1863617-60cd-4665-857f-268e29b7e35d/collection/44557589-bc349579-735d-46bf-92f0-033893c36a91?action=share&source=collection_link&creator=44557589"
+	},
+	"item": [
+		{
+			"name": "register user",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\":\"ansh\",\r\n    \"email\":\"ansh@gmail.com\",\r\n    \"password\":\"ansh\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n     \"username\": \"ansh\",\r\n     \"password\": \"ansh\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/auth/me",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhbnNoIiwiaWF0IjoxNzU2MjI2NzYzLCJleHAiOjE3NTYyMzAzNjN9.9OsuWnNW_iNx3iMSI0wQhl5315vfI9P4cQ3j6Uw-Y_E-1woRi_tHX2pGT4kjUPQA8Miu_WaaxkoJ26MOZdZwcw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/auth/me",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"auth",
+						"me"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
